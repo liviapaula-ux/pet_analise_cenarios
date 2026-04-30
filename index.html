@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparativo: Plano Pet iFood</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f7f7f7; color: #1a1a1a; }
+        .ifood-red { color: #ea1d2c; }
+        .bg-ifood-red { background-color: #ea1d2c; }
+        .bg-ifood-light-red { background-color: #ff8a8a; }
+        .bg-ifood-dark-red { background-color: #8b0000; }
+        .text-ifood-dark-red { color: #8b0000; }
+        .scenario-card { transition: all 0.3s ease; cursor: pointer; border: 1px solid #f0f0f0; }
+        .scenario-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .tab-active { border-bottom: 3px solid #ea1d2c; color: #ea1d2c; font-weight: 700; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+        .modal-content { max-width: 850px; width: 95%; max-height: 90vh; overflow-y: auto; border-radius: 24px; }
+        .animate-fadeIn { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <header class="max-w-7xl mx-auto mb-8 text-center">
+        <div class="flex justify-center mb-4">
+            <svg viewBox="0 0 100 50" class="h-10 w-auto fill-current text-[#ea1d2c]"><path d="M15.4,36.1c-2,0-3.7-0.7-5-2c-1.3-1.3-2-3-2-5.1c0-2.1,0.7-3.8,2-5.1c1.3-1.3,3-2,5-2s3.7,0.7,5,2c1.3,1.3,2,3,2,5.1 c0,2.1-0.7,3.8-2,5.1C19.1,35.4,17.4,36.1,15.4,36.1L15.4,36.1z M85,21.9c-1.1,0-2.1,0.4-3,1.1c-0.9,0.7-1.4,1.7-1.4,2.9 c0,1.2,0.5,2.1,1.4,2.9c0.9,0.7,1.9,1.1,3,1.1s2.1-0.4,3-1.1c0.9-0.7,1.4-1.7,1.4-2.9c0-1.2-0.5-2.1-1.4-2.9 C87.1,22.2,86.1,21.9,85,21.9L85,21.9z"></path></svg>
+        </div>
+        <h1 class="text-4xl font-black text-gray-800 tracking-tight">Estratégia Plano Pet</h1>
+    </header>
+
+    <nav class="max-w-7xl mx-auto flex justify-center space-x-4 md:space-x-8 mb-10 border-b border-gray-200 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="switchTab('bench')" id="tab-bench" class="tab-active py-3 px-4 text-sm transition-all whitespace-nowrap uppercase tracking-wider">Benchmark & Insights</button>
+        <button onclick="switchTab('panorama')" id="tab-panorama" class="text-gray-500 py-3 px-4 text-sm transition-all whitespace-nowrap uppercase tracking-wider">Panorama Atual</button>
+        <button onclick="switchTab('scenarios')" id="tab-scenarios" class="text-gray-500 py-3 px-4 text-sm transition-all whitespace-nowrap uppercase tracking-wider">Cenários Detalhados</button>
+        <button onclick="switchTab('matrix')" id="tab-matrix" class="text-gray-500 py-3 px-4 text-sm transition-all whitespace-nowrap uppercase tracking-wider">Matriz de Decisão</button>
+    </nav>
+
+    <main class="max-w-7xl mx-auto pb-12">
+        
+        <!-- ABA 0: BENCHMARK & INSIGHTS -->
+        <div id="content-bench" class="space-y-12 animate-fadeIn">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border-b-4 border-ifood-red">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Faturamento 2024</p>
+                    <p class="text-2xl font-black text-gray-800">R$ 75,4B</p>
+                    <p class="text-[9px] text-gray-500">Proj. 2025: R$ 78B (ABEMPET)</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border-b-4 border-gray-800">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase mb-1">População Pet</p>
+                    <p class="text-2xl font-black text-gray-800">160,9M</p>
+                    <p class="text-[9px] text-gray-500">62M Cães | 31M Gatos</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border-b-4 border-ifood-light-red">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Crescimento</p>
+                    <p class="text-2xl font-black text-gray-800">+3,5% aa</p>
+                    <p class="text-[9px] text-gray-500">Resiliência Econômica</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border-b-4 border-green-500">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Modelo Favorito</p>
+                    <p class="text-2xl font-black text-gray-800">Flex / Pontos</p>
+                    <p class="text-[9px] text-gray-500">Maior aceitação corporativa</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Ajuste 1: Drivers de Adesão Completos -->
+                <div class="bg-white p-8 rounded-[32px] shadow-sm space-y-6">
+                    <h3 class="text-lg font-bold text-gray-800 border-b pb-3 flex items-center"><i data-lucide="check-circle" class="w-5 h-5 mr-2 text-ifood-red"></i> Drivers de Adesão Real</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <p class="text-[10px] font-bold text-green-700 uppercase mb-1">Adesão Sobe quando:</p>
+                            <ul class="text-xs text-gray-700 space-y-2">
+                                <li class="flex items-start">✅ <span class="ml-2">Contratação fora da janela anual</span></li>
+                                <li class="flex items-start">✅ <span class="ml-2">Ativação digital imediata</span></li>
+                                <li class="flex items-start">✅ <span class="ml-2">Sem carência longa</span></li>
+                                <li class="flex items-start">✅ <span class="ml-2">Sem excesso de burocracia</span></li>
+                            </ul>
+                        </div>
+                        <div class="space-y-3">
+                            <p class="text-[10px] font-bold text-red-700 uppercase mb-1">Adesão Cai quando:</p>
+                            <ul class="text-xs text-gray-700 space-y-2">
+                                <li class="flex items-start">❌ <span class="ml-2">Rede veterinária fraca</span></li>
+                                <li class="flex items-start">❌ <span class="ml-2">Cobertura pouco clara</span></li>
+                                <li class="flex items-start">❌ <span class="ml-2">Carência complexa</span></li>
+                                <li class="flex items-start">❌ <span class="ml-2">Exclusões excessivas</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ajuste 2: Benchmark de Valor Completo -->
+                <div class="bg-white p-8 rounded-[32px] shadow-sm space-y-6">
+                    <h3 class="text-lg font-bold text-gray-800 border-b pb-3 flex items-center"><i data-lucide="award" class="w-5 h-5 mr-2 text-ifood-red"></i> Valor Percebido vs Custo Empresa</h3>
+                    <table class="text-xs">
+                        <thead class="bg-gray-50 font-black uppercase text-[9px] text-gray-400">
+                            <tr><th>Critério</th><th>Impacto</th></tr>
+                        </thead>
+                        <tbody class="text-gray-700">
+                            <tr><td class="font-bold">Valor percebido emocional</td><td class="text-ifood-red font-black uppercase">Muito alto</td></tr>
+                            <tr><td class="font-bold">Custo real empresa</td><td class="font-bold">Baixo a moderado</td></tr>
+                            <tr><td class="font-bold">Uso médio mensal</td><td class="font-bold">Médio</td></tr>
+                            <tr><td class="font-bold">Comunicação interna</td><td class="text-ifood-red font-black uppercase">Muito forte</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="text-[10px] text-gray-500 italic">"Plano pet performa melhor como marca empregadora do que como benefício assistencial de alto uso."</p>
+                </div>
+            </div>
+
+            <!-- Ajuste 3: Análise resultados parceiro Janeiro a Março/2026 (DETALHADO) -->
+            <div class="bg-white p-8 rounded-[32px] shadow-sm border border-gray-100 space-y-8">
+                <div class="flex items-center justify-between border-b pb-6">
+                    <h2 class="text-2xl font-black text-gray-800 flex items-center italic">
+                        <i data-lucide="activity" class="w-6 h-6 mr-3 text-ifood-red"></i> Análise resultados parceiro Janeiro a Março/2026
+                    </h2>
+                    <span class="bg-red-50 text-red-600 text-[10px] font-black px-4 py-2 rounded-full uppercase border border-red-100">Mapa Executivo</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Qualitativo + Evolução -->
+                    <div class="space-y-6">
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Evolução & Maturação</p>
+                            <table class="text-xs">
+                                <thead class="bg-gray-50 font-bold"><tr><th>Mês</th><th>Ativos</th><th>Utilizações</th><th>Taxa de Uso</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Jan/26</td><td>608</td><td>45</td><td>7,4%</td></tr>
+                                    <tr><td>Fev/26</td><td>615</td><td>53</td><td>8,6%</td></tr>
+                                    <tr><td class="font-bold">Mar/26</td><td class="font-bold">624</td><td class="font-bold">58</td><td class="font-bold text-ifood-red">9,3%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="bg-gray-50 p-5 rounded-2xl space-y-3">
+                            <p class="text-xs font-bold text-gray-800 uppercase tracking-tighter">Insights de Maturação:</p>
+                            <p class="text-xs text-gray-600 leading-relaxed">• Correlação direta: Ativos cresceram <strong>+2,6%</strong> enquanto utilizções cresceram <strong>+28,9%</strong>.</p>
+                            <p class="text-xs text-gray-600 leading-relaxed">• O uso cresce <strong>11x mais rápido</strong> que a base ativa, sinalizando que o benefício está ficando conhecido e há aumento de confiança.</p>
+                        </div>
+                    </div>
+
+                    <!-- Qualitativo + Pendências -->
+                    <div class="space-y-6">
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Funil Operacional & Alerta Crítico</p>
+                            <table class="text-xs">
+                                <thead class="bg-gray-50 font-bold"><tr><th>Mês</th><th>Aprovação</th><th>Negativa</th><th class="text-red-600">Pendência</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Jan/26</td><td>66,7%</td><td>13,2%</td><td>4,4%</td></tr>
+                                    <tr><td>Fev/26</td><td>58,5%</td><td>13,2%</td><td>28,3%</td></tr>
+                                    <tr><td class="font-bold">Mar/26</td><td>62,1%</td><td>8,6%</td><td class="font-black text-red-600">29,3%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="bg-red-50 p-5 rounded-2xl border border-red-100">
+                            <p class="text-xs font-black text-red-800 uppercase mb-2">Indicador Crítico (Pendências/Uso):</p>
+                            <div class="flex justify-between text-[11px] text-red-900 font-bold border-b border-red-200 pb-2 mb-2">
+                                <span>Jan: 9,7%</span><span>Fev: 53,4%</span><span class="text-lg">Mar: 50,5%</span>
+                            </div>
+                            <p class="text-[10px] text-red-800 leading-relaxed font-medium">Metade das utilizações entra em pendência. <strong>Motivos:</strong> Documentação incompleta, lentidão operacional do fornecedor e comunicação pouco clara sobre elegibilidade.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- CSAT -->
+                    <div class="bg-gray-50 p-6 rounded-2xl flex items-center space-x-8">
+                        <div class="text-center">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase mb-2">Satisfação</p>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-gray-300 font-black text-xl">9,4</span>
+                                <i data-lucide="arrow-right" class="text-gray-200 w-4 h-4"></i>
+                                <span class="text-ifood-red font-black text-3xl">8,8</span>
+                            </div>
+                            <p class="text-[9px] text-gray-400 font-bold uppercase mt-1">Queda de -0,6 pts</p>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-xs text-gray-600 leading-relaxed italic">"Mesmo com crescimento de uso, a experiência piorou. A principal correlação está no aumento forte de pendências e percepção de demora no claim process."</p>
+                        </div>
+                    </div>
+                    <!-- Oportunidades -->
+                    <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                        <h4 class="text-xs font-bold text-blue-800 uppercase mb-3 flex items-center"><i data-lucide="rocket" class="w-4 h-4 mr-2"></i> Oportunidades Imediatas</h4>
+                        <div class="grid grid-cols-2 gap-4 text-[10px] text-blue-900 font-bold">
+                            <div class="space-y-2">
+                                <p>• SLA rigoroso do fornecedor</p>
+                                <p>• Simplificar comunicação de uso</p>
+                            </div>
+                            <div class="space-y-2">
+                                <p>• Avaliar jornada digital app</p>
+                                <p>• Entender onde há mais negativa</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 1: PANORAMA ATUAL -->
+        <div id="content-panorama" class="hidden space-y-12 animate-fadeIn">
+            <!-- Panorama Geral -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border-l-8 border-ifood-red">
+                    <p class="text-xs font-bold text-gray-400 uppercase mb-1 tracking-widest">Adesão Total</p>
+                    <h3 class="text-5xl font-black text-gray-800">730</h3>
+                    <p class="text-[10px] text-gray-500 mt-2">FoodLovers ativos em Março/2026</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border-l-8 border-gray-800">
+                    <p class="text-xs font-bold text-gray-400 uppercase mb-1 tracking-widest">Pontos Totais</p>
+                    <h3 class="text-5xl font-black text-gray-800">64.790</h3>
+                    <p class="text-[10px] text-gray-500 mt-2">Volume total de investimento</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border-l-8 border-ifood-light-red">
+                    <p class="text-xs font-bold text-gray-400 uppercase mb-1 tracking-widest">Média Pontos</p>
+                    <h3 class="text-5xl font-black text-gray-800">89</h3>
+                    <p class="text-[10px] text-gray-500 mt-2">Pontos investidos por colaborador</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Gráfico Principal de Quantidade por Plano -->
+                <div class="lg:col-span-2 bg-white p-8 rounded-[40px] shadow-sm space-y-8">
+                    <h3 class="text-xl font-bold text-gray-800 border-b pb-4 flex items-center"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-2 text-ifood-red"></i> Quantidade de Pessoas em cada Plano</h3>
+                    <div class="space-y-6">
+                        <!-- Plus -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-[11px] font-bold uppercase text-gray-500"><span>1. Plus (até 7 anos)</span><span>289 FLs (39,6%)</span></div>
+                            <div class="w-full bg-gray-100 h-10 rounded-xl overflow-hidden flex">
+                                <div class="bg-ifood-red h-full flex items-center justify-center text-xs text-white font-black" style="width: 100%">39,6%</div>
+                            </div>
+                        </div>
+                        <!-- Básico -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-[11px] font-bold uppercase text-gray-500"><span>2. Básico</span><span>249 FLs (34,1%)</span></div>
+                            <div class="w-full bg-gray-100 h-10 rounded-xl overflow-hidden flex">
+                                <div class="bg-gray-800 h-full flex items-center justify-center text-xs text-white font-black" style="width: 86%">34,1%</div>
+                            </div>
+                        </div>
+                        <!-- Senior -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-[11px] font-bold uppercase text-gray-500"><span>3. De Boa Senior</span><span>83 FLs (11,4%)</span></div>
+                            <div class="w-full bg-gray-100 h-10 rounded-xl overflow-hidden flex">
+                                <div class="bg-gray-400 h-full flex items-center justify-center text-xs text-white font-black" style="width: 28%">11,4%</div>
+                            </div>
+                        </div>
+                        <!-- Outros -->
+                        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-gray-50">
+                            <div class="text-center p-3 bg-gray-50 rounded-xl">
+                                <p class="text-[9px] font-bold text-gray-400 uppercase">4. Emergencial</p>
+                                <p class="text-lg font-black text-gray-600">54 <span class="text-[10px] font-normal">FLs</span></p>
+                            </div>
+                            <div class="text-center p-3 bg-gray-50 rounded-xl">
+                                <p class="text-[9px] font-bold text-gray-400 uppercase">5. Total</p>
+                                <p class="text-lg font-black text-gray-600">49 <span class="text-[10px] font-normal">FLs</span></p>
+                            </div>
+                            <div class="text-center p-3 bg-gray-50 rounded-xl">
+                                <p class="text-[9px] font-bold text-gray-400 uppercase">6. Top</p>
+                                <p class="text-lg font-black text-gray-600">6 <span class="text-[10px] font-normal">FLs</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Análise de Múltiplos Pets -->
+                <div class="bg-white p-8 rounded-[40px] shadow-sm border-2 border-red-50 space-y-8">
+                    <h3 class="text-xl font-bold text-gray-800 border-b pb-4 flex items-center"><i data-lucide="layers" class="w-5 h-5 mr-2 text-ifood-red"></i> Análise de Múltiplos Pets</h3>
+                    <div class="space-y-8">
+                        <div class="text-center p-6 bg-gray-50 rounded-3xl border border-gray-100">
+                            <p class="text-xs font-bold text-gray-400 uppercase mb-2">FLs com 1 Pet</p>
+                            <p class="text-5xl font-black text-gray-800">593</p>
+                            <p class="text-sm font-bold text-green-600 mt-2">81,2% da base total</p>
+                        </div>
+                        <div class="p-6 border border-ifood-light-red rounded-3xl bg-red-50/20">
+                            <p class="text-xs font-black text-ifood-dark-red uppercase mb-4 tracking-widest text-center">Múltiplos Pets (137 FLs)</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-white p-4 rounded-2xl text-center shadow-sm">
+                                    <p class="text-[10px] font-bold text-gray-400 uppercase">2 Pets</p>
+                                    <p class="text-3xl font-black text-gray-800">125</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-2xl text-center shadow-sm">
+                                    <p class="text-[10px] font-bold text-gray-400 uppercase">3 Pets</p>
+                                    <p class="text-3xl font-black text-gray-800">11</p>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-ifood-dark-red font-bold text-center mt-6 uppercase tracking-tighter">Totalizando 18,8% dos usuários</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Perfil dos Usuários e Comportamento -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Perfil Demográfico & Profissional -->
+                <div class="bg-white p-8 rounded-[40px] shadow-sm space-y-8">
+                    <h3 class="text-xl font-bold text-gray-800 border-b pb-4 flex items-center"><i data-lucide="users" class="w-5 h-5 mr-2 text-ifood-red"></i> Perfil Demográfico & Profissional</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="bg-gray-50 p-4 rounded-2xl">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase">Idade Média</p>
+                            <p class="text-lg font-black text-gray-800">32,1 anos</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-2xl">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase">Gênero (F)</p>
+                            <p class="text-lg font-black text-gray-800">53,4%</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-2xl">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase">Solteiros</p>
+                            <p class="text-lg font-black text-gray-800">67,3%</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-2xl border border-red-100">
+                            <p class="text-[10px] font-bold text-ifood-red uppercase">Tenure < 3a</p>
+                            <p class="text-lg font-black text-ifood-red">66,6%</p>
+                        </div>
+                    </div>
+                    <div class="pt-6 border-t border-gray-100 grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-400 uppercase mb-4 tracking-widest">Top 5 Grades Adoptantes</h4>
+                            <div class="space-y-2 text-xs">
+                                <div class="flex justify-between p-2 bg-gray-50 rounded-lg"><span>Grade 10</span><span class="font-bold">19,9%</span></div>
+                                <div class="flex justify-between p-2 bg-gray-50 rounded-lg"><span>Grade 11</span><span class="font-bold">19,0%</span></div>
+                                <div class="flex justify-between p-2 bg-gray-50 rounded-lg"><span>Grade 9</span><span class="font-bold">18,8%</span></div>
+                                <div class="flex justify-between p-2 bg-gray-50 rounded-lg"><span>Grade 8</span><span class="font-bold">14,7%</span></div>
+                                <div class="flex justify-between p-2 bg-gray-50 rounded-lg"><span>Grade 13</span><span class="font-bold">7,3%</span></div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-400 uppercase mb-4 tracking-widest">Padrões por Geração</h4>
+                            <div class="space-y-4 text-[11px] text-gray-600">
+                                <p>• <strong>Millennials (64,9%):</strong> Preferem Plus (39,2%) e Básico (26,4%).</p>
+                                <p>• <strong>Geração Z:</strong> Maior adesão ao Plus (47,9%).</p>
+                                <p>• <strong>Geração X:</strong> Alta preferência pelo Plus (57,1%).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Insights e Padrões Profissionais -->
+                <div class="bg-gray-800 p-8 rounded-[40px] text-white space-y-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-8 opacity-10"><i data-lucide="lightbulb" class="w-32 h-32"></i></div>
+                    <h3 class="text-xl font-bold border-b border-gray-700 pb-4 flex items-center italic"><i data-lucide="sparkles" class="w-5 h-5 mr-2 text-yellow-400"></i> Insights Estratégicos</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+                        <div class="space-y-4">
+                            <div class="bg-gray-700/50 p-4 rounded-2xl border border-gray-600">
+                                <p class="text-[9px] font-bold text-ifood-light-red uppercase mb-1">Favorito Absoluto</p>
+                                <p class="text-sm font-bold leading-tight">O Plano Plus lidera em todos os segmentos analisados (grade e salário).</p>
+                            </div>
+                            <div class="bg-gray-700/50 p-4 rounded-2xl border border-gray-600">
+                                <p class="text-[9px] font-bold text-ifood-light-red uppercase mb-1">Adoção por Salário</p>
+                                <p class="text-[11px] text-gray-300">Até R$ 5k: Básico/Plus empatam.<br>Acima R$ 20k: Total ganha relevância (10,8%).</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-xs text-gray-300 list-none font-medium">
+                            <li class="flex items-start">✅ <span class="ml-2">Grades médios (8-11) são os maiores adotantes.</span></li>
+                            <li class="flex items-start">✅ <span class="ml-2">Millennials jovens lideram a adesão em volume.</span></li>
+                            <li class="flex items-start">✅ <span class="ml-2">Equilíbrio total de gênero nas escolhas.</span></li>
+                            <li class="flex items-start">✅ <span class="ml-2">Padrão Plus se mantém consistente independente do tempo de casa.</span></li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 border-t border-gray-700">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-gray-400 uppercase tracking-widest font-bold">Salário Médio:</span>
+                            <span class="text-lg font-black text-ifood-light-red">R$ 14.418,04</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ranking Detalhado com Percentuais de Pets (Ajuste Final) -->
+            <div class="bg-white p-10 rounded-[40px] shadow-sm border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-800 border-b pb-6 flex items-center"><i data-lucide="award" class="w-6 h-6 mr-3 text-ifood-red"></i> Ranking Detalhado e Desdobramento por Qtd. de Pets</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-8">
+                    <!-- 1. Plus -->
+                    <div class="border rounded-[24px] overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <div class="bg-ifood-red p-4 text-white flex justify-between items-center"><span class="text-xs font-black uppercase tracking-wider">1º. Plus (até 7 anos)</span><span class="text-xl font-black">289 FLs</span></div>
+                        <div class="p-4 space-y-2 bg-gray-50 text-[11px]">
+                            <div class="flex justify-between p-2 bg-white rounded-xl shadow-sm"><span>90 pts (1 pet)</span><span class="font-bold">237 <span class="text-[9px] text-gray-400">(82,0%)</span></span></div>
+                            <div class="flex justify-between p-2 bg-white rounded-xl shadow-sm"><span>180 pts (2 pets)</span><span class="font-bold">48 <span class="text-[9px] text-gray-400">(16,6%)</span></span></div>
+                            <div class="flex justify-between p-2 bg-white rounded-xl shadow-sm"><span>270 pts (3 pets)</span><span class="font-bold">4 <span class="text-[9px] text-gray-400">(1,4%)</span></span></div>
+                        </div>
+                    </div>
+                    <!-- 2. Básico -->
+                    <div class="border rounded-[24px] overflow-hidden shadow-sm">
+                        <div class="bg-gray-800 p-4 text-white flex justify-between items-center"><span class="text-xs font-black uppercase tracking-wider">2º. Básico</span><span class="text-xl font-black">249 FLs</span></div>
+                        <div class="p-4 space-y-2 bg-gray-50 text-[11px]">
+                            <div class="flex justify-between p-2 bg-white rounded-xl shadow-sm"><span>40 pts (1 pet)</span><span class="font-bold">176 <span class="text-[9px] text-gray-400">(70,7%)</span></span></div>
+                            <div class="flex justify-between p-2 bg-white rounded-xl shadow-sm"><span>80 pts (2 pets)</span><span class="font-bold">67 <span class="text-[9px] text-gray-400">(26,9%)</span></span></div>
+                            <div class="flex justify-between p-2 bg-white rounded-xl shadow-sm"><span>120 pts (3 pets)</span><span class="font-bold">6 <span class="text-[9px] text-gray-400">(2,4%)</span></span></div>
+                        </div>
+                    </div>
+                    <!-- 3. Senior -->
+                    <div class="border rounded-[24px] overflow-hidden shadow-sm">
+                        <div class="bg-gray-400 p-4 text-white flex justify-between items-center"><span class="text-xs font-black uppercase tracking-wider text-[10px]">3º. De Boa Senior (8-14a)</span><span class="text-xl font-black">83 FLs</span></div>
+                        <div class="p-4 space-y-2 bg-gray-50 text-[11px]">
+                            <div class="flex justify-between p-2 bg-white rounded-xl shadow-sm"><span>90 pts (1 pet)</span><span class="font-bold">73 <span class="text-[9px] text-gray-400">(87,9%)</span></span></div>
+                            <div class="flex justify-between p-2 bg-white rounded-xl shadow-sm"><span>180 pts (2 pets)</span><span class="font-bold">9 <span class="text-[9px] text-gray-400">(10,8%)</span></span></div>
+                            <div class="flex justify-between p-2 bg-white rounded-xl shadow-sm"><span>270 pts (3 pets)</span><span class="font-bold">1 <span class="text-[9px] text-gray-400">(1,2%)</span></span></div>
+                        </div>
+                    </div>
+                    <!-- 4. Emergencial -->
+                    <div class="bg-gray-50 border border-gray-100 p-5 rounded-[24px] space-y-4">
+                        <div class="flex justify-between items-center"><span class="text-[10px] font-black uppercase text-gray-400">4º. Emergencial</span><span class="font-black text-gray-700">54 FLs</span></div>
+                        <div class="text-[10px] space-y-1 text-gray-500 font-medium">
+                            <p>• 20 pts (1 pet): 45 (83,3%)</p>
+                            <p>• 40 pts (2 pets): 8 (14,8%)</p>
+                            <p>• 60 pts (3 pets): 1 (1,9%)</p>
+                        </div>
+                    </div>
+                    <!-- 5. Total -->
+                    <div class="bg-gray-50 border border-gray-100 p-5 rounded-[24px] space-y-4">
+                        <div class="flex justify-between items-center"><span class="text-[10px] font-black uppercase text-gray-400">5º. Total</span><span class="font-black text-gray-700">49 FLs</span></div>
+                        <div class="text-[10px] space-y-1 text-gray-500 font-medium">
+                            <p>• 160 pts (1 pet): 44 (89,8%)</p>
+                            <p>• 320 pts (2 pets): 5 (10,2%)</p>
+                        </div>
+                    </div>
+                    <!-- 6. Top -->
+                    <div class="bg-gray-50 border border-gray-100 p-5 rounded-[24px] space-y-4">
+                        <div class="flex justify-between items-center"><span class="text-[10px] font-black uppercase text-gray-400">6º. Top</span><span class="font-black text-gray-700">6 FLs</span></div>
+                        <div class="text-[10px] space-y-1 text-gray-500 font-medium">
+                            <p>• 320 pts (1 pet): 5 (83,3%)</p>
+                            <p>• 640 pts (2 pets): 1 (16,7%)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 2: CENÁRIOS DETALHADOS -->
+        <div id="content-scenarios" class="hidden animate-fadeIn grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- CENÁRIO 1 -->
+            <section onclick="openModal(1)" class="scenario-card bg-white rounded-[32px] overflow-hidden flex flex-col border-t-8 border-ifood-light-red shadow-sm">
+                <div class="p-8 space-y-6 flex-grow">
+                    <div class="flex justify-between items-start"><span class="bg-ifood-light-red text-white text-[10px] font-black px-3 py-1 rounded-full uppercase">Velocidade</span><span class="text-ifood-light-red font-black text-xl">#01</span></div>
+                    <h2 class="text-2xl font-black text-gray-800">Modelo Descentralizado</h2>
+                    <div class="space-y-6">
+                        <div><h3 class="flex items-center text-xs font-black text-gray-400 uppercase tracking-widest mb-3"><i data-lucide="video" class="w-4 h-4 mr-2"></i> Telemedicina Pet</h3><p class="text-xs text-gray-600 leading-relaxed">Possibilidade de todos FoodLovers terem telemedicina Pet. Não ter nenhum tipo de cadastro no portal de benefícios para estes casos, apenas devolutivas mensais do fornecedor com volumetrias e dados de qualidade para acompanhamento.</p></div>
+                        <div><h3 class="flex items-center text-xs font-black text-gray-400 uppercase tracking-widest mb-3"><i data-lucide="shopping-cart" class="w-4 h-4 mr-2"></i> Contratação Fora Eleição</h3><p class="text-xs text-gray-600 leading-relaxed">Contratação ser feita diretamente no portal do fornecedor, e pagamento ser em cartão de crédito (estudar com o fornecedor a possibilidade de desconto em folha, parecido com o modelo wellhub), e fornecedor reportar mensalmente as movimentações.</p></div>
+                    </div>
+                </div>
+                <div class="p-5 bg-red-50 text-center border-t border-red-100 font-black text-[10px] text-ifood-light-red uppercase tracking-widest italic">Clique para saber mais detalhes</div>
+            </section>
+            <!-- CENÁRIO 2 -->
+            <section onclick="openModal(2)" class="scenario-card bg-white rounded-[32px] overflow-hidden flex flex-col border-t-8 border-ifood-red shadow-md">
+                <div class="p-8 space-y-6 flex-grow">
+                    <div class="flex justify-between items-start"><span class="bg-ifood-red text-white text-[10px] font-black px-3 py-1 rounded-full uppercase">Governança</span><span class="text-ifood-red font-black text-xl">#02</span></div>
+                    <h2 class="text-2xl font-black text-gray-800">Portal de Benefícios</h2>
+                    <div class="space-y-6">
+                        <div><h3 class="flex items-center text-xs font-black text-gray-400 uppercase tracking-widest mb-3"><i data-lucide="video" class="w-4 h-4 mr-2"></i> Telemedicina Pet</h3><p class="text-xs text-gray-600 leading-relaxed">Foodlovers terão que realizar um cadastro no portal de benefícios, que cria uma integração com o portal do fornecedor para ativação. Cancelamentos, alterações, novas inclusões, sempre pelo portal de benefícios.</p></div>
+                        <div><h3 class="flex items-center text-xs font-black text-gray-400 uppercase tracking-widest mb-3"><i data-lucide="shopping-cart" class="w-4 h-4 mr-2"></i> Contratação Fora Eleição</h3><p class="text-xs text-gray-600 leading-relaxed">Contratação feita no portal de benefícios via Menu de Solicitações. FoodLover escolhe plano e forma de pagamento. Se Cartão de Crédito, integração gera link de pagamento e retorno da contratação.</p></div>
+                    </div>
+                </div>
+                <div class="p-5 bg-red-50 text-center border-t border-red-100 font-black text-[10px] text-ifood-red uppercase tracking-widest italic">Clique para saber mais detalhes</div>
+            </section>
+            <!-- CENÁRIO 3 -->
+            <section onclick="openModal(3)" class="scenario-card bg-white rounded-[32px] overflow-hidden flex flex-col border-t-8 border-ifood-dark-red shadow-sm">
+                <div class="p-8 space-y-6 flex-grow">
+                    <div class="flex justify-between items-start"><span class="bg-ifood-dark-red text-white text-[10px] font-black px-3 py-1 rounded-full uppercase">FLEXÍVEL</span><span class="text-ifood-dark-red font-black text-xl">#03</span></div>
+                    <h2 class="text-2xl font-black text-gray-800">Eleição Pet (Pontos)</h2>
+                    <div class="space-y-6">
+                        <div><h3 class="flex items-center text-xs font-black text-gray-400 uppercase tracking-widest mb-3"><i data-lucide="video" class="w-4 h-4 mr-2"></i> Telemedicina Pet</h3><p class="text-xs text-gray-600 leading-relaxed">Para ter acesso à Telemedicina Pet, Foodlovers terão que realizar um cadastro no portal de benefícios, após este cadastro, criar uma integração com o portal do fornecedor, que envia o cadastro e ativa a utilização.</p></div>
+                        <div><h3 class="flex items-center text-xs font-black text-gray-400 uppercase tracking-widest mb-3"><i data-lucide="star" class="w-4 h-4 mr-2"></i> Contratação Fora Eleição</h3><p class="text-xs text-gray-600 leading-relaxed">Através de abertura de um novo tipo de eleição, a 'Eleição Pet'. Quando o Foodlover criar um novo cadastro de Pet no Menu de solicitações, abrir uma nova eleição para que faça a contratação com pontos.</p></div>
+                    </div>
+                </div>
+                <div class="p-5 bg-red-50 text-center border-t border-red-100 font-black text-[10px] text-ifood-dark-red uppercase tracking-widest italic">Clique para saber mais detalhes</div>
+            </section>
+        </div>
+
+        <!-- ABA 3: MATRIZ DE DECISÃO -->
+        <div id="content-matrix" class="hidden animate-fadeIn space-y-12">
+            <div class="bg-white rounded-[40px] shadow-sm overflow-hidden border border-gray-100">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="px-8 py-6 text-xs font-black text-gray-400 uppercase tracking-widest">Critério</th><th class="px-8 py-6 text-xs font-black text-ifood-light-red uppercase">Cenário 1</th><th class="px-8 py-6 text-xs font-black text-ifood-red uppercase">Cenário 2</th><th class="px-8 py-6 text-xs font-black text-ifood-dark-red uppercase">Cenário 3</th></tr></thead>
+                    <tbody class="divide-y divide-gray-100 font-medium text-gray-700">
+                        <tr><td class="px-8 py-6 font-bold">Complexidade</td><td class="px-8 py-6 text-green-600 font-bold">Baixa</td><td class="px-8 py-6 text-ifood-red font-black uppercase">Alta</td><td class="px-8 py-6 font-black uppercase">Alta</td></tr>
+                        <tr><td class="px-8 py-6 font-bold">Tempo Implantação</td><td class="px-8 py-6">Curto</td><td class="px-8 py-6 text-ifood-red font-black uppercase">Alto</td><td class="px-8 py-6 font-black uppercase text-ifood-dark-red">Longo</td></tr>
+                        <tr><td class="px-8 py-6 font-bold">Governança</td><td class="px-8 py-6">Média</td><td class="px-8 py-6 font-bold text-gray-800 uppercase">Alta</td><td class="px-8 py-6 font-bold text-gray-800 uppercase">Alta</td></tr>
+                        <tr><td class="px-8 py-6 font-bold">Risco Operacional</td><td class="px-8 py-6">Médio</td><td class="px-8 py-6">Médio</td><td class="px-8 py-6 text-red-600 font-black uppercase">Alto</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeModal()">
+        <div class="modal-content bg-white p-10 shadow-2xl space-y-8" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-start"><div id="modalHeader"></div><button onclick="closeModal()" class="bg-gray-100 p-2 rounded-full"><i data-lucide="x" class="w-6 h-6 text-gray-500"></i></button></div>
+            <div id="modalBody" class="space-y-8 text-sm leading-relaxed text-gray-700"></div>
+            <div class="pt-8 border-t border-gray-100 flex justify-end"><button onclick="closeModal()" class="bg-ifood-red text-white px-10 py-3 rounded-2xl font-black text-sm uppercase">Fechar Detalhes</button></div>
+        </div>
+    </div>
+
+    <footer class="max-w-7xl mx-auto mt-12 mb-8 text-center text-gray-400 text-[10px] uppercase tracking-widest italic">© iFood FoodLovers Benefits - Documento Estratégico</footer>
+
+    <script>
+        lucide.createIcons();
+        const scenarioDetails = {
+            1: { title: "Cenário 1: Modelo Descentralizado", color: "text-ifood-light-red", content: `<div class="space-y-6"><section><h4 class="font-black text-xs uppercase text-gray-400 mb-2">1. Telemedicina Pet</h4><p>Possibilidade de todos FoodLovers terem telemedicina Pet. Não ter nenhum tipo de cadastro no portal de benefícios para estes casos, apenas devolutivas mensais do fornecedor com volumetrias e dados de qualidade para acompanhamento.</p></section><section><h4 class="font-black text-xs uppercase text-gray-400 mb-2">2. Contratação Fora Eleição</h4><p>Contratação ser feita diretamente no portal do fornecedor, e pagamento ser em cartão de crédito (estudar com o fornecedor a possibilidade de desconto em folha, parecido com o modelo wellhub), e fornecedor reportar mensalmente as movimentações.</p></section><div class="bg-amber-50 p-6 rounded-2xl border border-amber-100"><h4 class="font-black text-xs uppercase text-amber-800 mb-2 flex items-center"><i data-lucide="alert-triangle" class="w-4 h-4 mr-2"></i> Ponto de Atenção</h4><p>Aqui, há a necessidade de criar uma conexão de informações para evitar <strong>duplicidade de contratação</strong> (via eleição e diretamente com o fornecedor) - necessidade de fluxo/automatização.</p></div></div>` },
+            2: { title: "Cenário 2: Portal de Benefícios", color: "text-ifood-red", content: `<div class="space-y-6"><section><h4 class="font-black text-xs uppercase text-gray-400 mb-2">1. Telemedicina Pet</h4><p>Para ter acesso à Telemedicina Pet, Foodlovers terão que realizar um cadastro no portal de benefícios, após este cadastro, criar uma integração com o portal do fornecedor, que envia o cadastro e ativa a utilização. Cancelamentos, alterações, novas inclusões, sempre pelo portal de benefícios.</p></section><section><h4 class="font-black text-xs uppercase text-gray-400 mb-2">2. Contratação Fora Eleição</h4><p>Contratação feita no portal de benefícios, através de cadastro no Menu de Solicitações. No cadastro o FoodLover escolhe qual plano irá escolher e qual a forma de pagamento. Se Folha de Pagamento, o portal encerra o cadastro alinhando datas de cortes. Se for cartão de crédito, criar integração com o portal do fornecedor para link de pagamento e retorno automático.</p></section><div class="bg-green-50 p-6 rounded-2xl border border-green-100"><h4 class="font-black text-xs uppercase text-green-800 mb-2 flex items-center"><i data-lucide="zap" class="w-4 h-4 mr-2"></i> Facilitador</h4><p>Facilita a navegação de dados internos pois, quando houver abertura de eleição, podemos dar a opção ao foodlover para mudar o modelo de contratação. <strong>Atenção:</strong> Tempo para criação da integração.</p></div></div>` },
+            3: { title: "Cenário 3: Eleição Pet & Pontos", color: "text-ifood-dark-red", content: `<div class="space-y-6"><section><h4 class="font-black text-xs uppercase text-gray-400 mb-2">1. Telemedicina Pet</h4><p>Mesmo fluxo centralizado: Cadastro no portal + integração técnica com o fornecedor para ativação e controle de cancelamentos internos.</p></section><section><h4 class="font-black text-xs uppercase text-gray-400 mb-2">2. Contratação Fora Eleição</h4><p>Abertura de um novo tipo de eleição, a 'Eleição Pet'. Ao criar novo cadastro de Pet no Menu de solicitações, abre-se a eleição para que faça a contratação com pontos, sendo possível movimentar apenas não seguráveis e VA/VR para isso.</p></section><div class="bg-red-50 p-6 rounded-2xl border border-red-100"><h4 class="font-black text-xs uppercase text-red-800 mb-2 flex items-center"><i data-lucide="shield-alert" class="w-4 h-4 mr-2"></i> Risco Elevado</h4><p>Parametrização das regras contratuais e alinhamento quanto a 'aprovação' do pet (carências/aceitação). Risco de permitir formalização de algo sem controle prévio do fornecedor. <strong>Solução:</strong> Aprovação do cadastro no RH Digital pelo fornecedor.</p></div></div>` }
+        };
+        function switchTab(tabId) {
+            const tabs = ['bench', 'panorama', 'scenarios', 'matrix'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const content = document.getElementById(`content-${t}`);
+                if (t === tabId) { btn.className = 'tab-active py-3 px-4 text-sm whitespace-nowrap uppercase tracking-wider transition-all'; content.classList.remove('hidden'); if(t==='scenarios') content.classList.add('grid'); }
+                else { btn.className = 'text-gray-500 py-3 px-4 text-sm whitespace-nowrap uppercase tracking-wider transition-all'; content.classList.add('hidden'); if(t==='scenarios') content.classList.remove('grid'); }
+            });
+        }
+        function openModal(id) {
+            const data = scenarioDetails[id];
+            document.getElementById('modalHeader').innerHTML = `<h2 class="text-3xl font-black ${data.color}">${data.title}</h2>`;
+            document.getElementById('modalBody').innerHTML = data.content;
+            document.getElementById('modalOverlay').style.display = 'flex';
+            lucide.createIcons();
+        }
+        function closeModal() { document.getElementById('modalOverlay').style.display = 'none'; }
+    </script>
+</body>
+</html>
